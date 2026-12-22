@@ -1,22 +1,17 @@
-# Become a Legend — LM
-Game mô phỏng sự nghiệp cầu thủ bóng đá nguyên bản, chạy trực tiếp bằng HTML/CSS/JavaScript.
+# Become a Legend — LM | V2 World Career
 
-## Chơi
-Mở `index.html` bằng trình duyệt, hoặc phục vụ thư mục bằng một máy chủ HTTP tĩnh. Không cần cài đặt thư viện hay máy chủ lưu trữ dữ liệu.
+Game mô phỏng sự nghiệp một cầu thủ, chạy bằng HTML/CSS/JavaScript trên GitHub Pages. Không cần backend.
+- Chọn 12.721 hồ sơ cầu thủ tại 364 CLB, 20 giải quốc gia. Tìm theo tên toàn cầu và lọc theo CLB.
+- 20 BXH đồng thời, 22 cúp quốc nội (bao gồm EFL Cup, Taça da Liga, Scottish League Cup, J.League Cup), 5 siêu cúp quốc nội và UEFA Super Cup.
+- UEFA Champions League, Europa League và Conference League: 36 đội, league phase 8/8/6 trận, top 8 vào vòng 1/8, hạng 9–24 play-off, vòng knock-out.
+- Chơi tương tác hoặc mô phỏng nhanh; cầu thủ và thủ môn có lựa chọn riêng. Tập luyện, XP, thể lực, chấn thương, chuyển nhượng xuyên giải, thống kê theo giải đấu, phòng danh hiệu, đời sống.
+- Dữ liệu lưu cục bộ V2: `bal-career-v2`. V1 và bản lưu cũ giữ nguyên tại `classic.html`.
 
-## GitHub Pages
-Đẩy nội dung thư mục vào nhánh `main`, sau đó vào repository → Settings → Pages → Build and deployment → Deploy from a branch → `main` / (root) → Save.
+## Dữ liệu và phạm vi
+- Snapshot mùa 2025/26, hoặc năm 2025 với giải theo năm; không phải dữ liệu trực tiếp 2026/27. Nguồn hồ sơ: [Statlyx](https://github.com/AmaanJilani1/Statlyx), từ bộ dữ liệu [Football Data from Transfermarkt](https://www.kaggle.com/datasets/davidcariboo/player-scores).
+- Họ tên, quốc tịch, ngày sinh, CLB và vị trí dựa trên snapshot; sức mạnh đội, OVR, số áo, giá trị, lương, lịch và kết quả là mô phỏng nguyên bản. Không có logo, ảnh cầu thủ hoặc chỉ số từ các game thương mại.
+- Các giải dùng lịch vòng tròn mô phỏng; thể thức chia bảng, playoff, Apertura/Clausura, vòng loại, suất UEFA theo quốc gia, cúp có đội hạng dưới và hai lượt knock-out được đơn giản hóa. Siêu cúp là một trận; không có thăng/xuống hạng, lịch FIFA/ĐTQG, AI chuyển nhượng hoặc cập nhật đội hình tự động.
+- Tham khảo [thể thức UEFA](https://www.uefa.com/uefachampionsleague/news/0268-12157d69ce2d-9f011c70f6fa-1000--new-format-for-champions-league-post-2024-everything-you-ne/).
 
-## Tính năng V1
-- Tạo cầu thủ, chọn vị trí, tuổi, quốc tịch, số áo và CLB khởi đầu.
-- 10 câu lạc bộ nguyên bản, mùa giải 18 vòng đấu, bảng xếp hạng cập nhật.
-- Mô phỏng nhanh hoặc lựa chọn hành động trong bốn thời khắc mỗi trận.
-- Kỹ năng phụ thuộc vị trí, XP, thể lực, tinh thần, chấn thương.
-- Kỳ chuyển nhượng giữa/cuối mùa, hợp đồng và lương.
-- Danh hiệu, thành tựu, thống kê, lịch sử mùa giải, tài sản và giải nghệ.
-- Tự động lưu cục bộ; nhập/xuất JSON.
-
-Tất cả CLB và giải đấu đều hư cấu. Game không sử dụng hình ảnh, logo hay dữ liệu của game bóng đá thương mại.
-
-## Kiểm thử
-Chạy `node test.cjs` để kiểm tra logic các màn hình, chuyển nhượng, mùa giải và lưu tiến trình.
+## Chạy và kiểm thử
+Mở `index.html` bằng trình duyệt hoặc GitHub Pages. Chạy `node test.cjs` để kiểm tra dữ liệu, các màn hình, lịch và BXH, cúp, UEFA, chuyển nhượng, thủ môn, mùa giải và bản lưu.
