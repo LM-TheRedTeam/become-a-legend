@@ -3,7 +3,7 @@ const elements=new Map,local=new Map;
 const document={getElementById(id){if(!elements.has(id))elements.set(id,{innerHTML:'',value:'',focus(){},addEventListener(){},click(){}});return elements.get(id)},addEventListener(){}};
 const ctx=vm.createContext({console,document,localStorage:{setItem:(k,v)=>local.set(k,v),getItem:k=>local.get(k)},window:{scrollTo(){}},setTimeout:()=>0,clearTimeout(){},Intl,confirm:()=>true});
 const run=x=>vm.runInContext(x,ctx),check=x=>assert(run(x),x);
-for(const f of ['world-data.js','world-engine.js','app.js','hero-career.js','career-world-v4.js','career-v5.js','stadium-v5.js','live-match-v4.js']){let s=fs.readFileSync(__dirname+'/'+f,'utf8');if(f==='live-match-v4.js')s=s.slice(0,s.lastIndexOf('load();'));run(s)}
+for(const f of ['world-data.js','world-engine.js','app.js','hero-career.js','career-world-v4.js','career-v5.js','stadium-v5.js','match-visual-v51.js','live-match-v4.js']){let s=fs.readFileSync(__dirname+'/'+f,'utf8');if(f==='live-match-v4.js')s=s.slice(0,s.lastIndexOf('load();'));run(s)}
 check('CLUBS.length===364 && WORLD_DATA.players.length===12721 && Object.keys(LEAGUES).length===20');
 check('Object.keys(ATTR).length===36 && TRAITS.length===16 && Object.keys(EVENTS).length===14');
 run("state=makeCareer({name:'Paul Neal',nation:'Việt Nam',age:18,number:10,position:'CAM',height:180,weight:75,foot:'Phải',club:'985',start:'academy'});advanceToFixture();save();render()");
@@ -73,3 +73,11 @@ run("startMatch(true);state.trained=false;state.rested=false;state.energy=60;$('
 check('state.trained&&state.rested&&state.energy>60&&validate(state)');
 console.log('PASS V5: live goals, forward passes, wage negotiation, transfer listing, position OVR, performance valuation, social reactions/comments, quick recovery, migration and realistic club strength.');
 console.log('PASS: custom player and real squads, 36 attributes, hidden traits/actions, 22 ratings, MVP and goals, post-match report, random event, celebrations, transfer, all competitions, multi-season save, GK.');
+
+check('CLUBS.every(c=>KIT_DATA[c.id]?.length>=2) && Object.keys(KIT_DATA).length===364');
+check('matchKits({club:"985",opp:"11",home:true}).own.code==="RK" && matchKits({club:"985",opp:"11",home:false}).own.code==="WL"');
+check('CLUBS.every(c=>CLUBS.every(o=>{let k=matchKits({club:c.id,opp:o.id,home:true});return kitsContrast(k.own,k.opp)}))');
+check(`quickPanel().includes('data-action="close"')`);
+run('state=makeCareer({name:"Paul Neal",nation:"Việt Nam",age:18,number:10,position:"CAM",height:180,weight:75,foot:"Phải",club:"985",start:"academy"});advanceToFixture();startMatch()');
+check(`pitchHTML(match).split('class="kit-shirt"').length===23&&pitchHTML(match).includes('class="pitch-lines"')&&pitchHTML(match).includes('class="dot mine')`);
+console.log("PASS V5.1: 364 kit palettes, all club pair clashes, home/away selection, quick continue, 22 player shirts.");
