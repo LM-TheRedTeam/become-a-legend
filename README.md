@@ -1,20 +1,19 @@
-# Become a Legend — V4 | LM
+# Become a Legend — V5 | LM
 
-Game web mô phỏng sự nghiệp **một cầu thủ tự tạo** với đội hình và giải đấu có thật (dữ liệu tĩnh mùa 2025/26), giao diện tiếng Việt, chơi offline sau khi tải các tệp chính; logo đội/giải cần kết nối mạng. Không yêu cầu backend.
+Game web mô phỏng sự nghiệp cầu thủ tự tạo bằng tiếng Việt. Dữ liệu đội bóng và cầu thủ thật là snapshot 2025/26: 20 giải, 364 CLB, 12.721 cầu thủ. Chạy tĩnh trên GitHub Pages, không cần backend.
 
-## V4
-- Trận đấu 2D liên tục: 22 cầu thủ, bóng di chuyển, AI xử lý, 90 phút, tốc độ x1/x2/x3/x4, tạm dừng và mô phỏng nhanh. Chỉ dừng khi người chơi nhận bóng, có tình huống tranh chấp/cản phá; lựa chọn dựa trên vị trí, đường bóng và áp lực.
-- Kết quả, kiến tạo, MVP, thông số cá nhân và đội bóng lấy từ các pha xử lý trong trận. Các trận khác được mô phỏng với danh sách cầu thủ thật.
-- Chọn quốc tịch bằng danh sách, 36 thuộc tính, 16 kỹ năng ẩn, sự kiện ngẫu nhiên.
-- Hợp đồng: lương cố định theo tuần, thưởng ký, thắng, bàn thắng, kiến tạo, MVP; đàm phán hoặc gia hạn với mức trần ngân sách mô phỏng. Hiệu suất tốt tăng cơ hội và giá trị đề nghị.
-- 20 giải quốc nội, 364 CLB, 12.721 cầu thủ cùng cúp quốc nội/UEFA được hỗ trợ theo lịch mô phỏng. Bảng thống kê vua phá lưới, kiến tạo, sạch lưới theo giải/mùa và lịch sử sau mùa giải. Mô hình cúp minh họa riêng, không phải ảnh cúp chính thức.
-- Chỉ còn giao diện V4, tự nâng cấp save V3: giữ sự nghiệp và chức vô địch đã có; bảng xếp hạng cá nhân mùa chuyển tiếp chỉ tính các trận sau cập nhật, không trao danh hiệu thiếu dữ liệu. Có thể xuất/nhập save V4 và V3.
+## V5
+- Trận chiến thuật 2D: cầu thủ di chuyển theo vị trí, bọc lót và áp sát; bóng lăn giữa cầu thủ, 90 phút, x1–x4, tạm dừng, mô phỏng nhanh. Chuyền quyết định tìm người tiến lên hoặc hỗ trợ trong khu vực tấn công, hiện tên người nhận; đường chuyền ngược hợp lý khi bí đường.
+- Biểu ngữ GOAL, bỏ lỡ, cản phá, nghỉ giữa hiệp. Web Audio tổng hợp tiếng cổ động, tiếng reo/hụt hẫng và còi. Nút bật/tắt và chỉnh âm lượng; trình duyệt cần tương tác trước khi phát âm thanh.
+- Sức mạnh CLB: nới chênh lệch từ dữ liệu đội hình, vị thế CLB và biến động mùa nhẹ. Giải đấu vẫn dùng lịch mô phỏng, không dự đoán kết quả bóng đá thật.
+- OVR tính trực tiếp từ thuộc tính có trọng số riêng cho từng vị trí. Phòng ngự chỉ chiếm 2,5% ở ST/LW/RW/CAM, nhưng có vai trò lớn ở CB/CDM. Giá trị và lương có tính tuổi, cấp độ giải, suất đá chính, danh tiếng, hiệu suất, ngân sách CLB. Mức lương ký trước đó giữ nguyên cho đến khi đàm phán.
+- Đàm phán tăng lương bất kể kỳ chuyển nhượng, phản hồi từ ban lãnh đạo; yêu cầu/rút yêu cầu rao bán. Ký với CLB khác trong kỳ chuyển nhượng.
+- Tập nhanh/nghỉ nhanh ngay trên báo cáo trận; logo CLB không còn khung nền trắng; 42 thành tựu có tiến độ và mở khóa vĩnh viễn. Bản tin cộng đồng với tác giả, phản ứng và bình luận mô phỏng, cho phép thích và tự bình luận; tất cả lưu cục bộ, không đăng lên mạng xã hội thật.
+- Kế thừa V4: chỉ còn một giao diện, lịch sử, hợp đồng và tiến trình cũ tự chuyển sang V5. Bảng xếp hạng hiện tại không sửa hồi tố kết quả đã chơi. 
+- Giữ danh hiệu theo mùa, bảng thống kê các giải, 36 thuộc tính, 16 kỹ năng ẩn, sự kiện, MVP và báo cáo trận.
 
-## Chạy
-Mở `index.html` bằng máy chủ HTTP hoặc GitHub Pages. Tự lưu qua localStorage, có xuất/nhập JSON.
-
+## Chạy và kiểm thử
+Mở bằng máy chủ HTTP hoặc GitHub Pages. Tự động lưu qua localStorage; có xuất/nhập JSON. Logo tải từ CDN, có dự phòng chữ viết tắt.
 ```sh
 node test.cjs
 ```
-
-Các chỉ số, thể thức/các trận và lương là mô phỏng game chứ không phải dữ liệu trực tiếp hay kết quả bóng đá thật.
