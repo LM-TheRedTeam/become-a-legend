@@ -79,5 +79,7 @@ check('matchKits({club:"985",opp:"11",home:true}).own.code==="RK" && matchKits({
 check('CLUBS.every(c=>CLUBS.every(o=>{let k=matchKits({club:c.id,opp:o.id,home:true});return kitsContrast(k.own,k.opp)}))');
 check(`quickPanel().includes('data-action="close"')`);
 run('state=makeCareer({name:"Paul Neal",nation:"Việt Nam",age:18,number:10,position:"CAM",height:180,weight:75,foot:"Phải",club:"985",start:"academy"});advanceToFixture();startMatch()');
-check(`pitchHTML(match).split('class="kit-shirt"').length===23&&pitchHTML(match).includes('class="pitch-lines"')&&pitchHTML(match).includes('class="dot mine')`);
-console.log("PASS V5.1: 364 kit palettes, all club pair clashes, home/away selection, quick continue, 22 player shirts.");
+check(`pitchHTML(match).split('class="player-marker"').length===23&&pitchHTML(match).includes('class="pitch-lines"')&&pitchHTML(match).includes('class="dot mine')`);
+console.log("PASS V5.2: 364 kit palettes, all club pair clashes, home/away selection, quick continue, 22 circular player markers.");
+
+check(`pitchHTML(match).includes('--shirt:#')&&!pitchHTML(match).includes('class="kit-shirt"')`);

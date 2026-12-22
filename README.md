@@ -1,6 +1,9 @@
-# Become a Legend — V5.1 | LM
+# Become a Legend — V5.2 | LM
 
 Game web mô phỏng sự nghiệp cầu thủ tự tạo bằng tiếng Việt. Dữ liệu đội bóng và cầu thủ thật là snapshot 2025/26: 20 giải, 364 CLB, 12.721 cầu thủ. Chạy tĩnh trên GitHub Pages, không cần backend.
+
+## V5.2
+- Thay biểu tượng áo bằng chấm tròn có số theo màu chủ đạo của bộ áo đấu đã chọn, giữ viền nhận diện cầu thủ và người giữ bóng.
 
 ## V5.1
 - Nút Tiếp tục luôn hiện ngay cạnh Tập nhanh và Nghỉ nhanh trên báo cáo trận; không cần cuộn xuống.
