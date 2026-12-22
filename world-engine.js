@@ -49,7 +49,7 @@ function createWorld(previous=null){
   else{a=previous?.europe.UCL.winner||seeded('ES1',previous)[0];b=previous?.europe.UEL.winner||seeded('GB1',previous)[0];if(a===b)b=seeded('IT1',previous)[0]}
   supers[id]={alive:[a,b],winner:null,last:[],history:[]};
  }
- return {tables,cups,europe,supers};
+ return {tables,cups,europe,supers,playerStats:{},statsPartial:false};
 }
 function recordInto(t,a,b,gf,ga){let x=t[a],y=t[b];x.p++;y.p++;x.gf+=gf;x.ga+=ga;y.gf+=ga;y.ga+=gf;if(gf>ga){x.w++;y.l++;x.pts+=3}else if(gf<ga){y.w++;x.l++;y.pts+=3}else{x.d++;y.d++;x.pts++;y.pts++}}
 function bracketPairs(ids,target){let n=Math.min(ids.length-target,Math.floor(ids.length/2));if(n<0)n=0;return Array.from({length:n},(_,i)=>[ids[2*i],ids[2*i+1]])}
@@ -65,10 +65,11 @@ function eventGames(w,round){
  return games;
 }
 function aiScore(a,b){let d=CLUB_MAP[a].strength-CLUB_MAP[b].strength;return [Math.min(8,poisson(clamp(1.35+d*.032,.35,3))),Math.min(8,poisson(clamp(1.1-d*.032,.35,3)))]}
-function award(name,id){if(state.club===id){state.trophies.push({name:'Vô địch '+name,season:state.season});state.money+=5000;news('🏆','Vô địch '+name+'!')}}
+
 function processEvent(w,round,player=null){
  const games=eventGames(w,round),event=CALENDAR[round-1],batches={};
  for(const g of games){let [gf,ga]=player&&[g.a,g.b].includes(state.club)?(g.a===state.club?[player.gf,player.ga]:[player.ga,player.gf]):aiScore(g.a,g.b);
+  trackFixture(w,g,gf,ga,player&&[g.a,g.b].includes(state.club)?player:null);
   if(g.type==='league'){recordInto(w.tables[g.comp],g.a,g.b,gf,ga);continue}
   if(g.type==='eu'){recordInto(w.europe[g.comp].table,g.a,g.b,gf,ga);continue}
   let winner=gf===ga?(Math.random()<.5?g.a:g.b):gf>ga?g.a:g.b;
@@ -79,11 +80,11 @@ function processEvent(w,round,player=null){
   let c=w.cups[id]||w.supers[id]||w.europe[id];c.last=rows;c.history.push(...rows);
   let winners=rows.map(r=>r.winner),played=new Set(rows.flatMap(r=>[r.a,r.b]));
   c.alive=event.type==='ko'?winners:c.alive.filter(x=>!played.has(x)).concat(winners);
-  if(c.alive.length===1&&!(event.type==='ko'&&event.i===0)){c.winner=c.alive[0];award(leagueNames(id),c.winner)}
+  if(c.alive.length===1&&!(event.type==='ko'&&event.i===0)){c.winner=c.alive[0];award(leagueNames(id),c.winner,id)}
  }
 }
 function advanceToFixture(){
- while(state.round<=maxRound&&!nextFixture()){processEvent(state.world,state.round);state.round++;}
+ while(state.round<=maxRound&&!nextFixture()){processEvent(state.world,state.round);payToRound(state.round+1);state.round++;}
  if(state.round>=WIN_START&&!state.midOffers){state.midOffers=true;if(state.round<=WIN_END)generateOffers()}
  if(state.round>maxRound&&!state.seasonDone){state.seasonDone=true;finishSeason();generateOffers()}
 }
